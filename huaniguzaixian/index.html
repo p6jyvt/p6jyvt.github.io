@@ -1,0 +1,914 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>花尼姑在线_花尼姑在线观看_花尼姑直播平台</title>
+  <meta name="description" content="花尼姑在线官方平台，提供花尼姑在线观看、直播互动与节目资讯，实时更新内容与活动，随时随地畅享花尼姑在线精彩表演与社区互动体验。">
+  <meta name="keywords" content="花尼姑在线,花尼姑在线观看,花尼姑直播平台">
+  <meta name="theme-color" content="#3a2f6b">
+  <link rel="canonical" href="https://www.huanigu-online.example/">
+  <style>
+    :root{
+      --primary:#5b3fa8;
+      --primary-dark:#3a2f6b;
+      --primary-light:#8a6fe0;
+      --accent:#e0863f;
+      --accent-light:#f5b57a;
+      --bg:#f7f5fb;
+      --surface:#ffffff;
+      --text:#2a2740;
+      --text-soft:#5c5872;
+      --line:#e2ddf0;
+      --shadow:0 10px 30px rgba(58,47,107,.12);
+      --radius:16px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.75;
+      font-size:16px;
+      -webkit-font-smoothing:antialiased;
+    }
+    img{max-width:100%;height:auto;display:block}
+    a{color:inherit;text-decoration:none}
+    ul{list-style:none}
+    button{font-family:inherit;cursor:pointer;border:none}
+    .wrap{width:min(1180px,92vw);margin:0 auto}
+    .skip{position:absolute;left:-9999px;top:0;background:var(--primary);color:#fff;padding:.7rem 1.2rem;z-index:999;border-radius:0 0 10px 0}
+    .skip:focus{left:0}
+
+    /* Header */
+    header.site-header{
+      position:sticky;top:0;z-index:100;
+      background:rgba(247,245,251,.92);
+      backdrop-filter:blur(12px);
+      border-bottom:1px solid var(--line);
+    }
+    .header-inner{
+      display:flex;align-items:center;justify-content:space-between;
+      gap:1rem;padding:.8rem 0;
+    }
+    .logo{
+      display:flex;align-items:center;gap:.55rem;
+      font-size:1.35rem;font-weight:800;letter-spacing:.03em;
+      color:var(--primary-dark);
+    }
+    .logo-mark{
+      width:38px;height:38px;border-radius:12px;
+      background:linear-gradient(135deg,var(--primary),var(--accent));
+      display:grid;place-items:center;color:#fff;font-size:1.1rem;font-weight:800;
+      box-shadow:var(--shadow);
+    }
+    nav.main-nav ul{display:flex;gap:1.4rem;align-items:center}
+    nav.main-nav a{
+      font-size:.95rem;font-weight:500;color:var(--text-soft);
+      padding:.35rem 0;position:relative;transition:color .25s;
+    }
+    nav.main-nav a::after{
+      content:"";position:absolute;left:0;bottom:-2px;width:0;height:2px;
+      background:var(--accent);transition:width .3s;border-radius:2px;
+    }
+    nav.main-nav a:hover,nav.main-nav a:focus-visible{color:var(--primary)}
+    nav.main-nav a:hover::after,nav.main-nav a:focus-visible::after{width:100%}
+    .nav-toggle{
+      display:none;background:var(--surface);border:1px solid var(--line);
+      border-radius:10px;padding:.5rem .7rem;color:var(--primary-dark);font-size:1.2rem;
+    }
+    .nav-toggle:focus-visible{outline:2px solid var(--primary-light);outline-offset:2px}
+
+    /* Hero */
+    .hero{
+      position:relative;overflow:hidden;
+      padding:4.5rem 0 4rem;
+      background:
+        radial-gradient(900px 420px at 85% -10%,rgba(138,111,224,.28),transparent 60%),
+        radial-gradient(700px 380px at 0% 110%,rgba(224,134,63,.18),transparent 60%),
+        linear-gradient(160deg,#f3f0fb 0%,#eae4f8 100%);
+    }
+    .hero-grid{
+      display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center;
+    }
+    .hero-badge{
+      display:inline-block;background:rgba(91,63,168,.1);color:var(--primary);
+      font-size:.82rem;font-weight:600;letter-spacing:.08em;
+      padding:.35rem .9rem;border-radius:999px;margin-bottom:1.1rem;
+      border:1px solid rgba(91,63,168,.2);
+    }
+    .hero h1{
+      font-size:clamp(1.9rem,4vw,3rem);line-height:1.25;
+      color:var(--primary-dark);font-weight:800;margin-bottom:1.1rem;
+    }
+    .hero h1 em{font-style:normal;color:var(--accent);position:relative}
+    .hero p.lead{
+      font-size:1.02rem;color:var(--text-soft);max-width:34rem;margin-bottom:1.6rem;
+    }
+    .hero-actions{display:flex;flex-wrap:wrap;gap:.9rem;margin-bottom:1.4rem}
+    .btn{
+      display:inline-flex;align-items:center;gap:.5rem;
+      padding:.8rem 1.7rem;border-radius:999px;font-weight:600;font-size:.95rem;
+      transition:transform .22s,box-shadow .22s,background .22s,color .22s;
+    }
+    .btn-primary{background:var(--primary);color:#fff;box-shadow:0 8px 20px rgba(91,63,168,.3)}
+    .btn-primary:hover,.btn-primary:focus-visible{background:var(--primary-dark);transform:translateY(-2px);box-shadow:0 12px 26px rgba(58,47,107,.36)}
+    .btn-ghost{background:var(--surface);color:var(--primary-dark);border:1px solid var(--line);box-shadow:var(--shadow)}
+    .btn-ghost:hover,.btn-ghost:focus-visible{border-color:var(--primary-light);color:var(--primary);transform:translateY(-2px)}
+    .hero-stats{display:flex;gap:2rem;flex-wrap:wrap;padding-top:.8rem}
+    .hero-stats div strong{display:block;font-size:1.5rem;color:var(--primary);font-weight:800;line-height:1.2}
+    .hero-stats div span{font-size:.82rem;color:var(--text-soft)}
+    .hero-visual{
+      position:relative;border-radius:24px;overflow:hidden;box-shadow:0 24px 50px rgba(58,47,107,.22);
+      border:6px solid #fff;aspect-ratio:4/3;background:#ddd;
+    }
+    .hero-visual img{width:100%;height:100%;object-fit:cover}
+    .hero-float{
+      position:absolute;bottom:1rem;left:1rem;right:1rem;
+      background:rgba(255,255,255,.94);border-radius:14px;padding:.8rem 1rem;
+      display:flex;align-items:center;justify-content:space-between;gap:.8rem;
+      box-shadow:var(--shadow);font-size:.85rem;
+    }
+    .live-dot{display:inline-flex;align-items:center;gap:.4rem;color:#c0392b;font-weight:700}
+    .live-dot::before{content:"";width:9px;height:9px;border-radius:50%;background:#c0392b;animation:pulse 1.6s infinite}
+    @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.3)}}
+
+    /* Section basics */
+    section{padding:4rem 0}
+    .section-head{max-width:46rem;margin:0 auto 2.4rem;text-align:center}
+    .section-head .tag{
+      display:inline-block;font-size:.78rem;letter-spacing:.14em;font-weight:700;
+      text-transform:uppercase;color:var(--accent);margin-bottom:.6rem;
+    }
+    .section-head h2{
+      font-size:clamp(1.5rem,2.8vw,2.1rem);color:var(--primary-dark);
+      font-weight:800;line-height:1.3;margin-bottom:.7rem;
+    }
+    .section-head p{color:var(--text-soft);font-size:.97rem}
+
+    /* About */
+    .about{background:var(--surface)}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+    .about-text h3{color:var(--primary);font-size:1.15rem;margin:1.2rem 0 .5rem;font-weight:700}
+    .about-text p{color:var(--text-soft);font-size:.96rem;margin-bottom:.6rem}
+    .about-text ul{margin:.6rem 0 0}
+    .about-text li{
+      position:relative;padding-left:1.4rem;color:var(--text-soft);
+      font-size:.94rem;margin-bottom:.45rem;
+    }
+    .about-text li::before{
+      content:"✓";position:absolute;left:0;color:var(--accent);font-weight:800;
+    }
+    .about-visual{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+    .about-visual figure{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);position:relative}
+    .about-visual figure:nth-child(1){grid-row:span 2}
+    .about-visual img{width:100%;height:100%;object-fit:cover;min-height:130px;transition:transform .5s}
+    .about-visual figure:hover img{transform:scale(1.06)}
+    .about-visual figcaption{
+      position:absolute;left:0;right:0;bottom:0;padding:.6rem .8rem;
+      background:linear-gradient(transparent,rgba(30,24,55,.75));
+      color:#fff;font-size:.8rem;font-weight:500;
+    }
+
+    /* Programs / cards with filter */
+    .programs{background:linear-gradient(180deg,#f7f5fb,#efeafa)}
+    .filter-bar{
+      display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-bottom:2rem;
+    }
+    .filter-btn{
+      background:var(--surface);border:1px solid var(--line);color:var(--text-soft);
+      padding:.45rem 1.1rem;border-radius:999px;font-size:.88rem;font-weight:500;
+      transition:all .25s;
+    }
+    .filter-btn:hover{border-color:var(--primary-light);color:var(--primary)}
+    .filter-btn.active{background:var(--primary);color:#fff;border-color:var(--primary);box-shadow:0 6px 16px rgba(91,63,168,.28)}
+    .filter-btn:focus-visible{outline:2px solid var(--primary-light);outline-offset:2px}
+    .card-grid{
+      display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem;
+    }
+    .card{
+      background:var(--surface);border-radius:var(--radius);overflow:hidden;
+      box-shadow:var(--shadow);border:1px solid var(--line);
+      display:flex;flex-direction:column;
+      transition:transform .3s,box-shadow .3s;
+    }
+    .card:hover{transform:translateY(-6px);box-shadow:0 18px 38px rgba(58,47,107,.2)}
+    .card-img{position:relative;aspect-ratio:16/10;overflow:hidden}
+    .card-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+    .card:hover .card-img img{transform:scale(1.07)}
+    .card-flag{
+      position:absolute;top:.7rem;left:.7rem;background:rgba(91,63,168,.9);
+      color:#fff;font-size:.72rem;font-weight:600;padding:.22rem .7rem;border-radius:999px;
+    }
+    .card-body{padding:1.15rem 1.2rem 1.3rem;display:flex;flex-direction:column;flex:1}
+    .card-body h3{font-size:1.05rem;color:var(--primary-dark);font-weight:700;margin-bottom:.5rem}
+    .card-body p{font-size:.88rem;color:var(--text-soft);margin-bottom:1rem;flex:1}
+    .card-meta{display:flex;align-items:center;justify-content:space-between;font-size:.8rem;color:var(--text-soft);border-top:1px dashed var(--line);padding-top:.8rem}
+    .like-btn{
+      display:inline-flex;align-items:center;gap:.35rem;background:transparent;
+      color:var(--text-soft);font-size:.82rem;padding:.25rem .5rem;border-radius:8px;
+      transition:color .2s,background .2s;
+    }
+    .like-btn:hover{background:rgba(224,134,63,.1);color:var(--accent)}
+    .like-btn.liked{color:var(--accent);font-weight:700}
+    .like-btn:focus-visible{outline:2px solid var(--accent-light);outline-offset:2px}
+    .card.hide{display:none}
+
+    /* Schedule / Events */
+    .schedule{background:var(--surface)}
+    .timeline{max-width:860px;margin:0 auto;position:relative;padding-left:2rem}
+    .timeline::before{
+      content:"";position:absolute;left:.55rem;top:.4rem;bottom:.4rem;width:3px;
+      background:linear-gradient(var(--primary-light),var(--accent-light));border-radius:3px;
+    }
+    .tl-item{position:relative;margin-bottom:1.7rem;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.3rem;transition:transform .25s,box-shadow .25s}
+    .tl-item:hover{transform:translateX(4px);box-shadow:var(--shadow)}
+    .tl-item::before{
+      content:"";position:absolute;left:-1.72rem;top:1.3rem;width:13px;height:13px;border-radius:50%;
+      background:var(--surface);border:3px solid var(--primary);box-shadow:0 0 0 3px rgba(91,63,168,.15);
+    }
+    .tl-item time{display:inline-block;font-size:.78rem;font-weight:700;color:var(--accent);letter-spacing:.04em;margin-bottom:.25rem}
+    .tl-item h3{font-size:1.02rem;color:var(--primary-dark);font-weight:700;margin-bottom:.35rem}
+    .tl-item p{font-size:.88rem;color:var(--text-soft)}
+
+    /* FAQ */
+    .faq{background:linear-gradient(180deg,#efeafa,#f7f5fb)}
+    .faq-list{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:.9rem}
+    .faq-item{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:box-shadow .25s}
+    .faq-item:hover{box-shadow:var(--shadow)}
+    .faq-q{
+      width:100%;background:transparent;display:flex;justify-content:space-between;align-items:center;gap:1rem;
+      padding:1.05rem 1.25rem;text-align:left;font-size:.98rem;font-weight:600;color:var(--primary-dark);
+    }
+    .faq-q:focus-visible{outline:2px solid var(--primary-light);outline-offset:-2px}
+    .faq-icon{
+      flex:none;width:24px;height:24px;border-radius:50%;background:rgba(91,63,168,.1);
+      color:var(--primary);display:grid;place-items:center;font-size:1rem;font-weight:700;
+      transition:transform .3s,background .3s,color .3s;
+    }
+    .faq-item.open .faq-icon{transform:rotate(45deg);background:var(--primary);color:#fff}
+    .faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease;}
+    .faq-a p{padding:0 1.25rem 1.1rem;font-size:.9rem;color:var(--text-soft)}
+
+    /* Comments */
+    .comments{background:var(--surface)}
+    .comment-box{max-width:820px;margin:0 auto}
+    .comment-form{
+      display:flex;gap:.7rem;margin-bottom:1.8rem;flex-wrap:wrap;
+    }
+    .comment-form input{
+      flex:1;min-width:200px;padding:.8rem 1.1rem;border-radius:12px;
+      border:1px solid var(--line);font-size:.92rem;color:var(--text);background:var(--bg);
+      transition:border-color .2s,box-shadow .2s;
+    }
+    .comment-form input:focus{outline:none;border-color:var(--primary-light);box-shadow:0 0 0 3px rgba(138,111,224,.18)}
+    .comment-form button{padding:.8rem 1.5rem;border-radius:12px;background:var(--primary);color:#fff;font-weight:600;font-size:.92rem;transition:background .2s,transform .2s}
+    .comment-form button:hover{background:var(--primary-dark);transform:translateY(-2px)}
+    .comment-list{display:flex;flex-direction:column;gap:1rem}
+    .comment-item{
+      display:flex;gap:.9rem;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;
+    }
+    .avatar{
+      flex:none;width:42px;height:42px;border-radius:50%;
+      background:linear-gradient(135deg,var(--primary-light),var(--accent-light));
+      display:grid;place-items:center;color:#fff;font-weight:700;font-size:.95rem;
+    }
+    .comment-item .c-body h4{font-size:.9rem;color:var(--primary-dark);margin-bottom:.2rem}
+    .comment-item .c-body p{font-size:.88rem;color:var(--text-soft)}
+    .comment-item .c-body time{font-size:.75rem;color:#938fae;display:block;margin-top:.35rem}
+    .comment-more{text-align:center;margin-top:1.4rem}
+    .comment-more button{
+      padding:.65rem 1.8rem;border-radius:999px;border:1px solid var(--line);
+      background:var(--surface);color:var(--primary-dark);font-weight:600;font-size:.9rem;transition:all .25s;
+    }
+    .comment-more button:hover{border-color:var(--primary);color:var(--primary);box-shadow:var(--shadow)}
+
+    /* CTA */
+    .cta{
+      background:linear-gradient(135deg,var(--primary-dark),var(--primary) 60%,var(--primary-light));
+      color:#fff;border-radius:24px;padding:3rem 2rem;text-align:center;
+      position:relative;overflow:hidden;box-shadow:0 22px 50px rgba(58,47,107,.3);
+    }
+    .cta::before,.cta::after{
+      content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.08);
+    }
+    .cta::before{width:260px;height:260px;top:-120px;right:-60px}
+    .cta::after{width:180px;height:180px;bottom:-90px;left:-40px}
+    .cta h2{font-size:clamp(1.4rem,2.6vw,2rem);font-weight:800;margin-bottom:.7rem;position:relative}
+    .cta p{font-size:.98rem;opacity:.9;max-width:40rem;margin:0 auto 1.6rem;position:relative}
+    .cta .btn-primary{background:#fff;color:var(--primary-dark);position:relative}
+    .cta .btn-primary:hover{background:var(--accent-light);color:var(--primary-dark)}
+
+    /* Footer */
+    footer.site-footer{background:#231d3f;color:#c9c3e0;padding:3rem 0 1.5rem;margin-top:3rem}
+    .footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:2rem;margin-bottom:2.2rem}
+    .footer-brand .logo{color:#fff;margin-bottom:.8rem}
+    .footer-brand .logo-mark{box-shadow:none}
+    .footer-brand p{font-size:.86rem;line-height:1.9;color:#a49dc4}
+    .footer-col h4{color:#fff;font-size:.95rem;margin-bottom:.9rem;font-weight:700}
+    .footer-col ul li{margin-bottom:.55rem}
+    .footer-col a{font-size:.85rem;color:#a49dc4;transition:color .2s}
+    .footer-col a:hover,.footer-col a:focus-visible{color:var(--accent-light)}
+    .footer-bottom{
+      border-top:1px solid rgba(255,255,255,.1);padding-top:1.3rem;
+      display:flex;flex-wrap:wrap;justify-content:space-between;gap:.8rem;
+      font-size:.8rem;color:#8f88ac;
+    }
+
+    /* Back to top + toast */
+    .to-top{
+      position:fixed;right:1.2rem;bottom:1.2rem;z-index:120;
+      width:46px;height:46px;border-radius:50%;background:var(--primary);color:#fff;
+      display:grid;place-items:center;font-size:1.1rem;
+      box-shadow:0 10px 24px rgba(58,47,107,.35);
+      opacity:0;visibility:hidden;transform:translateY(10px);
+      transition:all .3s;
+    }
+    .to-top.show{opacity:1;visibility:visible;transform:translateY(0)}
+    .to-top:hover{background:var(--primary-dark)}
+    .to-top:focus-visible{outline:2px solid var(--accent-light);outline-offset:3px}
+    .toast{
+      position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+      background:var(--primary-dark);color:#fff;padding:.7rem 1.4rem;border-radius:999px;
+      font-size:.88rem;box-shadow:0 12px 30px rgba(0,0,0,.25);
+      opacity:0;visibility:hidden;transition:all .3s;z-index:200;white-space:nowrap;
+    }
+    .toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+    /* Responsive */
+    @media (max-width:1024px){
+      .hero-grid{grid-template-columns:1fr;gap:2.4rem}
+      .hero-visual{max-width:560px;margin:0 auto;width:100%}
+      .about-grid{grid-template-columns:1fr;gap:2rem}
+      .card-grid{grid-template-columns:repeat(2,1fr)}
+      .footer-grid{grid-template-columns:1fr 1fr;gap:1.8rem}
+    }
+    @media (max-width:768px){
+      section{padding:3rem 0}
+      nav.main-nav{
+        position:absolute;top:100%;left:0;right:0;
+        background:var(--surface);border-bottom:1px solid var(--line);
+        box-shadow:var(--shadow);
+        max-height:0;overflow:hidden;transition:max-height .35s ease;
+      }
+      nav.main-nav.open{max-height:340px}
+      nav.main-nav ul{flex-direction:column;gap:0;padding:.6rem 1.4rem 1rem}
+      nav.main-nav li{width:100%}
+      nav.main-nav a{display:block;padding:.75rem 0;border-bottom:1px solid var(--line);font-size:1rem}
+      nav.main-nav li:last-child a{border-bottom:none}
+      .nav-toggle{display:block}
+      .header-inner{position:relative}
+      .card-grid{grid-template-columns:1fr}
+      .hero-stats{gap:1.4rem}
+      .hero-stats div strong{font-size:1.25rem}
+      .about-visual{grid-template-columns:1fr 1fr}
+      .about-visual figure:nth-child(1){grid-row:span 1}
+      .footer-grid{grid-template-columns:1fr;gap:1.6rem}
+      .timeline{padding-left:1.6rem}
+      .cta{padding:2.2rem 1.3rem}
+    }
+    @media (max-width:420px){
+      .hero-actions{flex-direction:column}
+      .btn{justify-content:center}
+      .comment-form{flex-direction:column}
+    }
+    @media (prefers-reduced-motion:reduce){
+      *{animation:none!important;transition:none!important}
+      html{scroll-behavior:auto}
+    }
+  </style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="#top" class="logo" aria-label="花尼姑在线 首页">
+        <span class="logo-mark" aria-hidden="true">花</span>
+        花尼姑在线
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="展开或收起导航菜单">☰</button>
+      <nav class="main-nav" id="mainNav" aria-label="主导航">
+        <ul>
+          <li><a href="#about">平台介绍</a></li>
+          <li><a href="#programs">节目推荐</a></li>
+          <li><a href="#schedule">近期档期</a></li>
+          <li><a href="#comments">观众留言</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <div id="top"></div>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <span class="hero-badge">花尼姑在线 · 官方品牌站</span>
+          <h1 id="hero-title">花尼姑在线，把每一次<em>在线相聚</em>都变成温暖时光</h1>
+          <p class="lead">花尼姑在线是一个专注于文化分享与轻松互动的线上内容平台。我们以「花尼姑在线观看」为核心体验，用清晰的节目结构、稳定的播放服务和真诚的社区氛围，让观众在忙碌生活里找到一片安静的角落。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#programs">浏览节目推荐</a>
+            <a class="btn btn-ghost" href="#about">了解平台故事</a>
+          </div>
+          <div class="hero-stats">
+            <div><strong>12万+</strong><span>注册观众</span></div>
+            <div><strong>860场</strong><span>累计在线场次</span></div>
+            <div><strong>4.9/5</strong><span>观众满意度评分</span></div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=900&q=70" alt="花尼姑在线节目录制现场的暖光舞台与观众席" width="900" height="675" loading="eager">
+          <div class="hero-float">
+            <span class="live-dot">花尼姑在线直播中</span>
+            <span style="color:var(--text-soft)">今晚 20:00 · 花尼姑在线夜话</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="tag">关于平台</span>
+          <h2 id="about-title">认识花尼姑在线：内容为核，陪伴为本</h2>
+          <p>我们相信，好的在线内容不只是消磨时间，更能让人获得情绪上的松弛与生活上的启发。</p>
+        </div>
+        <div class="about-grid">
+          <div class="about-text">
+            <h3>花尼姑在线是什么</h3>
+            <p>花尼姑在线是由内容团队独立运营的线上文化互动平台，围绕「花尼姑在线观看」这一核心场景，持续输出夜话、生活美学、传统手作与城市漫游等多元节目。平台自创立以来，始终坚持固定档期、真实表达和观众共建的内容原则。</p>
+            <h3>我们坚持的三件事</h3>
+            <ul>
+              <li>稳定播出：花尼姑在线每周固定档期，播前预告、播后回看一应俱全。</li>
+              <li>真实互动：花尼姑在线直播间的留言会被认真阅读，主持团队定期回应。</li>
+              <li>轻量体验：花尼姑在线页面加载优先、播放流畅，移动端同样舒适。</li>
+            </ul>
+            <h3>为什么选择花尼姑在线</h3>
+            <p>和追求快节奏的内容不同，花尼姑在线更在意节奏与呼吸感。我们拒绝夸张噱头，用温和的镜头语言与有分寸的交流，让「花尼姑在线直播平台」成为可以长期停留的地方。无论你在地铁通勤，还是夜晚独处，花尼姑在线都愿意成为一段安稳的陪伴。</p>
+          </div>
+          <div class="about-visual">
+            <figure>
+              <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=600&q=70" alt="花尼姑在线夜话节目录制中的暖色灯光与舞台" loading="lazy" width="600" height="800">
+              <figcaption>花尼姑在线 · 夜话录制</figcaption>
+            </figure>
+            <figure>
+              <img src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=600&q=70" alt="花尼姑在线观众围坐交流的社区活动现场" loading="lazy" width="600" height="400">
+              <figcaption>观众线下小聚</figcaption>
+            </figure>
+            <figure>
+              <img src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=600&q=70" alt="花尼姑在线手作单元中的茶器与花艺细节" loading="lazy" width="600" height="400">
+              <figcaption>手作与花艺单元</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Programs with filter -->
+    <section class="programs" id="programs" aria-labelledby="programs-title">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="tag">节目推荐</span>
+          <h2 id="programs-title">花尼姑在线热门栏目精选</h2>
+          <p>按兴趣筛选，快速找到适合你的花尼姑在线节目。点击标签即可查看对应分类。</p>
+        </div>
+        <div class="filter-bar" role="group" aria-label="节目分类筛选">
+          <button class="filter-btn active" data-filter="all" aria-pressed="true">全部</button>
+          <button class="filter-btn" data-filter="talk" aria-pressed="false">夜话访谈</button>
+          <button class="filter-btn" data-filter="life" aria-pressed="false">生活美学</button>
+          <button class="filter-btn" data-filter="craft" aria-pressed="false">手作课堂</button>
+          <button class="filter-btn" data-filter="city" aria-pressed="false">城市漫游</button>
+        </div>
+        <div class="card-grid" id="cardGrid">
+          <article class="card" data-cat="talk">
+            <div class="card-img">
+              <span class="card-flag">夜话访谈</span>
+              <img src="https://images.unsplash.com/photo-1478737270239-2f02b77fc618?auto=format&fit=crop&w=600&q=70" alt="花尼姑在线夜话访谈节目中主持人与嘉宾对谈的画面" loading="lazy" width="600" height="375">
+            </div>
+            <div class="card-body">
+              <h3>花尼姑在线夜话：慢下来，与自己相处</h3>
+              <p>每期邀请一位普通观众连线，聊工作之外的第二生活。花尼姑在线用真实的倾听，陪你把一天的疲惫慢慢放下。</p>
+              <div class="card-meta">
+                <span>每周三 20:00</span>
+                <button class="like-btn" data-likes="128" aria-pressed="false">♥ <span>128</span></button>
+              </div>
+            </div>
+          </article>
+          <article class="card" data-cat="life">
+            <div class="card-img">
+              <span class="card-flag">生活美学</span>
+              <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=600&q=70" alt="花尼姑在线生活美学栏目中的花艺与自然光场景" loading="lazy" width="600" height="375">
+            </div>
+            <div class="card-body">
+              <h3>花尼姑在线生活录：一束花的时间</h3>
+              <p>从选材、修枝到摆放，花尼姑在线带你用十分钟完成一件小花艺作品，为居所增添一份呼吸感与仪式感。</p>
+              <div class="card-meta">
+                <span>每周六 15:00</span>
+                <button class="like-btn" data-likes="96" aria-pressed="false">♥ <span>96</span></button>
+              </div>
+            </div>
+          </article>
+          <article class="card" data-cat="craft">
+            <div class="card-img">
+              <span class="card-flag">手作课堂</span>
+              <img src="https://images.unsplash.com/photo-1452860606245-08befc0ff44b?auto=format&fit=crop&w=600&q=70" alt="花尼姑在线手作课堂中茶器与手工制品的特写" loading="lazy" width="600" height="375">
+            </div>
+            <div class="card-body">
+              <h3>花尼姑在线手作课：一只陶杯的诞生</h3>
+              <p>跟着花尼姑在线的镜头走进工作室，从揉泥到上釉，完整记录一只陶杯的手作过程与背后的耐心哲学。</p>
+              <div class="card-meta">
+                <span>每周日 10:30</span>
+                <button class="like-btn" data-likes="74" aria-pressed="false">♥ <span>74</span></button>
+              </div>
+            </div>
+          </article>
+          <article class="card" data-cat="city">
+            <div class="card-img">
+              <span class="card-flag">城市漫游</span>
+              <img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=600&q=70" alt="花尼姑在线城市漫游栏目中的黄昏街道与行人" loading="lazy" width="600" height="375">
+            </div>
+            <div class="card-body">
+              <h3>花尼姑在线漫游：黄昏后的旧街角</h3>
+              <p>花尼姑在线带你步行穿过城市的老街，用耳朵记录市井声、用脚步丈量生活气息，重新发现熟悉的街区。</p>
+              <div class="card-meta">
+                <span>隔周五 18:30</span>
+                <button class="like-btn" data-likes="112" aria-pressed="false">♥ <span>112</span></button>
+              </div>
+            </div>
+          </article>
+          <article class="card" data-cat="talk">
+            <div class="card-img">
+              <span class="card-flag">夜话访谈</span>
+              <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=600&q=70" alt="花尼姑在线夜话现场多位观众围坐交流" loading="lazy" width="600" height="375">
+            </div>
+            <div class="card-body">
+              <h3>花尼姑在线圆桌：普通人的闪光时刻</h3>
+              <p>四个素不相识的观众，围绕同一件小事分享彼此的经历。花尼姑在线圆桌不追求结论，只保留真诚的交流。</p>
+              <div class="card-meta">
+                <span>每月首周</span>
+                <button class="like-btn" data-likes="88" aria-pressed="false">♥ <span>88</span></button>
+              </div>
+            </div>
+          </article>
+          <article class="card" data-cat="life">
+            <div class="card-img">
+              <span class="card-flag">生活美学</span>
+              <img src="https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=600&q=70" alt="花尼姑在线生活美学节目中的阅读角与绿植" loading="lazy" width="600" height="375">
+            </div>
+            <div class="card-body">
+              <h3>花尼姑在线晚间书房：静读三十分钟</h3>
+              <p>关掉通知，和花尼姑在线一起进入静读时段。镜头只余翻页声与灯光，让阅读重新变得简单而纯粹。</p>
+              <div class="card-meta">
+                <span>每晚 22:00</span>
+                <button class="like-btn" data-likes="63" aria-pressed="false">♥ <span>63</span></button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Schedule -->
+    <section class="schedule" id="schedule" aria-labelledby="schedule-title">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="tag">近期档期</span>
+          <h2 id="schedule-title">花尼姑在线十二月节目安排</h2>
+          <p>花尼姑在线直播平台保持稳定更新，以下为本月重点场次预告，收藏页面即可随时回来查看。</p>
+        </div>
+        <div class="timeline">
+          <article class="tl-item">
+            <time datetime="2026-12-05">12月5日 · 周六 15:00</time>
+            <h3>花尼姑在线生活录：冬日花环手作</h3>
+            <p>本期花尼姑在线直播聚焦冬季节气花材，从选枝到成环完整演示，观众可在弹幕中实时提问，主持人将挑选部分问题现场示范。</p>
+          </article>
+          <article class="tl-item">
+            <time datetime="2026-12-09">12月9日 · 周三 20:00</time>
+            <h3>花尼姑在线夜话：你的年度关键词</h3>
+            <p>花尼姑在线邀请三位老观众连线，聊聊一年里最想保留的一种状态。直播间同步开放文字留言，部分留言会在节目中朗读。</p>
+          </article>
+          <article class="tl-item">
+            <time datetime="2026-12-13">12月13日 · 周日 10:30</time>
+            <h3>花尼姑在线手作课：冬日暖杯套</h3>
+            <p>围绕日常器物的再设计，花尼姑在线手作团队演示三款快速上手的杯套做法，材料来自常见布头，适合零基础观众跟随练习。</p>
+          </article>
+          <article class="tl-item">
+            <time datetime="2026-12-19">12月19日 · 周六 18:30</time>
+            <h3>花尼姑在线漫游：入夜后的街市声音</h3>
+            <p>以环境声为主的特别场次，花尼姑在线用镜头记录市集收摊前的最后一段时光，配合现场收音，呈现城市夜间的另一层纹理。</p>
+          </article>
+          <article class="tl-item">
+            <time datetime="2026-12-27">12月27日 · 周日 20:00</time>
+            <h3>花尼姑在线年度回望：一起看过的片段</h3>
+            <p>花尼姑在线整理全年高光时刻，与观众共同回顾那些被认真倾听的留言、被反复回看的片段，并为新一年的节目方向征集建议。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comments -->
+    <section class="comments" id="comments" aria-labelledby="comments-title">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="tag">观众留言</span>
+          <h2 id="comments-title">花尼姑在线观众怎么说</h2>
+          <p>每一条留言都会被看到。花尼姑在线愿意把这些真实的声音，留在页面里一起生长。</p>
+        </div>
+        <div class="comment-box">
+          <form class="comment-form" id="commentForm" aria-label="发表留言">
+            <label for="commentInput" class="skip">留言内容</label>
+            <input type="text" id="commentInput" placeholder="说说你与花尼姑在线的故事……" maxlength="120" autocomplete="off" required>
+            <button type="submit">发表留言</button>
+          </form>
+          <div class="comment-list" id="commentList">
+            <article class="comment-item">
+              <div class="avatar" aria-hidden="true">林</div>
+              <div class="c-body">
+                <h4>林间小径</h4>
+                <p>周三夜话几乎每期都追，花尼姑在线的节奏特别舒服，不像别处那么吵。听完会想早点休息，很奇妙。</p>
+                <time datetime="2026-12-01">12月1日</time>
+              </div>
+            </article>
+            <article class="comment-item">
+              <div class="avatar" aria-hidden="true">阿</div>
+              <div class="c-body">
+                <h4>阿岚</h4>
+                <p>花尼姑在线的花艺那期跟着做了个花环，第一次觉得自己动手也可以这么好看，已经推荐给同事了。</p>
+                <time datetime="2026-11-29">11月29日</time>
+              </div>
+            </article>
+            <article class="comment-item">
+              <div class="avatar" aria-hidden="true">九</div>
+              <div class="c-body">
+                <h4>九秒</h4>
+                <p>移动端打开花尼姑在线很顺，不用等太久，直播也不卡。对我这种通勤党来说，真的是刚需。</p>
+                <time datetime="2026-11-26">11月26日</time>
+              </div>
+            </article>
+          </div>
+          <div class="comment-more">
+            <button type="button" id="moreComments">展开更多留言</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="tag">常见问题</span>
+          <h2 id="faq-title">关于花尼姑在线的疑问解答</h2>
+          <p>如果你第一次接触花尼姑在线，以下内容可能会帮到你。</p>
+        </div>
+        <div class="faq-list" id="faqList">
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">花尼姑在线需要注册才能观看吗？<span class="faq-icon" aria-hidden="true">+</span></button>
+            <div class="faq-a"><p>大部分节目可直接观看。若需保存收藏、参与直播留言和接收档期提醒，建议注册一个花尼姑在线账号，体验会更完整。</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">花尼姑在线直播结束后还能回看吗？<span class="faq-icon" aria-hidden="true">+</span></button>
+            <div class="faq-a"><p>可以。花尼姑在线一般在直播结束后数小时内完成回看整理，节目页会标注回看状态。部分互动性较强的场次会保留核心内容片段。</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">花尼姑在线适合在手机上看吗？<span class="faq-icon" aria-hidden="true">+</span></button>
+            <div class="faq-a"><p>适合。花尼姑在线采用移动端优先的页面设计，播放器和栏目列表会随屏幕宽度自动调整，弱网环境下也会优先保证音频与画面稳定。</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">如何向花尼姑在线投稿或反馈建议？<span class="faq-icon" aria-hidden="true">+</span></button>
+            <div class="faq-a"><p>可在观众留言区直接留言，或通过页脚的联系邮箱发送。花尼姑在线团队会在工作日内查看，并定期在节目末尾集中回应高频建议。</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">花尼姑在线的档期会临时调整吗？<span class="faq-icon" aria-hidden="true">+</span></button>
+            <div class="faq-a"><p>花尼姑在线档期整体稳定。如遇设备或场地原因调整，会提前在本页档期区与直播预约入口同步通知，并尽量安排补播。</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section aria-labelledby="cta-title">
+      <div class="wrap">
+        <div class="cta">
+          <h2 id="cta-title">现在加入花尼姑在线，开启你的晚间时光</h2>
+          <p>收藏本页、锁定档期，和花尼姑在线一起把平常的夜晚过得更松弛一点。</p>
+          <a class="btn btn-primary" href="#schedule">查看近期档期</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#top" class="logo" aria-label="花尼姑在线 返回顶部">
+            <span class="logo-mark" aria-hidden="true">花</span>
+            花尼姑在线
+          </a>
+          <p>花尼姑在线是一个以文化分享与轻度互动为主的线上内容平台，持续更新花尼姑在线观看相关的节目与档期资讯，愿每一次打开都是一段安稳的陪伴。</p>
+        </div>
+        <div class="footer-col">
+          <h4>快速导航</h4>
+          <ul>
+            <li><a href="#about">平台介绍</a></li>
+            <li><a href="#programs">节目推荐</a></li>
+            <li><a href="#schedule">近期档期</a></li>
+            <li><a href="#faq">常见问题</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>热门内容</h4>
+          <ul>
+            <li><a href="#programs">花尼姑在线夜话</a></li>
+            <li><a href="#programs">花尼姑在线生活录</a></li>
+            <li><a href="#programs">花尼姑在线手作课</a></li>
+            <li><a href="#programs">花尼姑在线漫游</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>联系我们</h4>
+          <ul>
+            <li><a href="mailto:hello@huanigu-online.example">hello@huanigu-online.example</a></li>
+            <li><a href="#comments">观众留言</a></li>
+            <li><a href="#faq">投稿说明</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 花尼姑在线 · 保留所有权利</span>
+        <span>本页面为品牌官方网站示例，内容以平台实际播出为准</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="回到顶部" title="回到顶部">↑</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function(){
+      "use strict";
+
+      // Mobile nav
+      var navToggle = document.getElementById('navToggle');
+      var mainNav = document.getElementById('mainNav');
+      navToggle.addEventListener('click', function(){
+        var open = mainNav.classList.toggle('open');
+        navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      mainNav.addEventListener('click', function(e){
+        if(e.target.tagName === 'A' && mainNav.classList.contains('open')){
+          mainNav.classList.remove('open');
+          navToggle.setAttribute('aria-expanded','false');
+        }
+      });
+
+      // Toast helper
+      var toast = document.getElementById('toast');
+      var toastTimer;
+      function showToast(msg){
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2000);
+      }
+
+      // Filter cards
+      var filterBtns = document.querySelectorAll('.filter-btn');
+      var cards = document.querySelectorAll('#cardGrid .card');
+      filterBtns.forEach(function(btn){
+        btn.addEventListener('click', function(){
+          filterBtns.forEach(function(b){ b.classList.remove('active'); b.setAttribute('aria-pressed','false'); });
+          btn.classList.add('active');
+          btn.setAttribute('aria-pressed','true');
+          var f = btn.getAttribute('data-filter');
+          var shown = 0;
+          cards.forEach(function(card){
+            var match = (f === 'all') || card.getAttribute('data-cat') === f;
+            card.classList.toggle('hide', !match);
+            if(match) shown++;
+          });
+          showToast('花尼姑在线已为你筛选出 ' + shown + ' 个节目');
+        });
+      });
+
+      // Likes
+      document.querySelectorAll('.like-btn').forEach(function(btn){
+        btn.addEventListener('click', function(){
+          var base = parseInt(btn.getAttribute('data-likes'), 10);
+          var liked = btn.classList.toggle('liked');
+          btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+          btn.querySelector('span').textContent = liked ? base + 1 : base;
+          if(liked) showToast('已收藏到花尼姑在线喜欢列表');
+        });
+      });
+
+      // FAQ accordion
+      var faqItems = document.querySelectorAll('.faq-item');
+      faqItems.forEach(function(item){
+        var q = item.querySelector('.faq-q');
+        var a = item.querySelector('.faq-a');
+        q.addEventListener('click', function(){
+          var isOpen = item.classList.contains('open');
+          faqItems.forEach(function(other){
+            other.classList.remove('open');
+            other.querySelector('.faq-a').style.maxHeight = null;
+            other.querySelector('.faq-q').setAttribute('aria-expanded','false');
+          });
+          if(!isOpen){
+            item.classList.add('open');
+            a.style.maxHeight = a.scrollHeight + 'px';
+            q.setAttribute('aria-expanded','true');
+          }
+        });
+      });
+
+      // Comment form
+      var commentForm = document.getElementById('commentForm');
+      var commentInput = document.getElementById('commentInput');
+      var commentList = document.getElementById('commentList');
+      commentForm.addEventListener('submit', function(e){
+        e.preventDefault();
+        var val = commentInput.value.trim();
+        if(!val){ return; }
+        var item = document.createElement('article');
+        item.className = 'comment-item';
+        var d = new Date();
+        var dateStr = (d.getMonth()+1) + '月' + d.getDate() + '日';
+        item.innerHTML = '<div class="avatar" aria-hidden="true">我</div>' +
+          '<div class="c-body"><h4>我</h4><p></p><time datetime="2026-12-03">' + dateStr + '</time></div>';
+        item.querySelector('p').textContent = val;
+        commentList.insertBefore(item, commentList.firstChild);
+        commentInput.value = '';
+        showToast('留言已提交，感谢你与花尼姑在线分享');
+      });
+
+      // More comments
+      var moreComments = document.getElementById('moreComments');
+      var extraComments = [
+        {n:'小满', t:'花尼姑在线的重播整理得很及时，错过直播也不慌，第二天午饭时间就能补上。', d:'11月22日'},
+        {n:'南风', t:'喜欢花尼姑在线的城市漫游，声音做得特别细，戴耳机听像真的走在街上。', d:'11月20日'},
+        {n:'青禾', t:'希望花尼姑在线多出一些手作教程，跟着做很有成就感，材料也不难准备。', d:'11月18日'}
+      ];
+      var extraLoaded = false;
+      moreComments.addEventListener('click', function(){
+        if(extraLoaded){
+          showToast('花尼姑在线已展示全部留言');
+          return;
+        }
+        extraComments.forEach(function(c){
+          var item = document.createElement('article');
+          item.className = 'comment-item';
+          item.innerHTML = '<div class="avatar" aria-hidden="true">' + c.n.charAt(0) + '</div>' +
+            '<div class="c-body"><h4></h4><p></p><time datetime="2026-11-22">' + c.d + '</time></div>';
+          item.querySelector('h4').textContent = c.n;
+          item.querySelector('p').textContent = c.t;
+          commentList.appendChild(item);
+        });
+        extraLoaded = true;
+        moreComments.textContent = '已展示全部留言';
+        showToast('花尼姑在线已加载更多观众留言');
+      });
+
+      // Back to top
+      var toTop = document.getElementById('toTop');
+      window.addEventListener('scroll', function(){
+        if(window.scrollY > 400){ toTop.classList.add('show'); }
+        else { toTop.classList.remove('show'); }
+      }, {passive:true});
+      toTop.addEventListener('click', function(){
+        window.scrollTo({top:0, behavior:'smooth'});
+      });
+    })();
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "花尼姑在线",
+    "alternateName": "花尼姑在线直播平台",
+    "url": "https://www.huanigu-online.example/",
+    "description": "花尼姑在线官方平台，提供花尼姑在线观看、直播互动与节目资讯，实时更新内容与活动。",
+    "inLanguage": "zh-CN",
+    "publisher": {
+      "@type": "Organization",
+      "name": "花尼姑在线",
+      "url": "https://www.huanigu-online.example/",
+      "logo": "https://www.huanigu-online.example/logo.png"
+    },
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://www.huanigu-online.example/search?q={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+</body>
+</html>
